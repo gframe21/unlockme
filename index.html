@@ -467,13 +467,11 @@
   .sealbook{max-width:640px;width:100%;position:relative}
   .sealbook .x{position:absolute;top:10px;right:34px;padding:0;width:44px;height:44px;border-radius:50%;font-size:18px;z-index:5;display:flex;align-items:center;justify-content:center}
   .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;margin:26px 0 10px;justify-items:center}
-  .slot{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;position:relative;width:110px}
+  .slot{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:default;position:relative;width:110px}
   .slot:nth-child(5){grid-column:1/2;justify-self:end;margin-right:-55px}
   .slot:nth-child(6){grid-column:2/4}
   .slot:nth-child(7){grid-column:4/5;justify-self:start;margin-left:-55px}
   .hole{width:84px;height:84px;border-radius:50%;border:2px dashed var(--edge);display:flex;align-items:center;justify-content:center;font:700 22px "Cinzel",serif;color:var(--edge);background:rgba(255,250,235,.4);position:relative;transition:transform .2s}
-  .slot:hover .hole{transform:scale(1.06)}
-  .slot.here .hole{box-shadow:0 0 0 3px var(--gold)}
   /* painted wax seal: the image fills the footprint, the numeral is pressed into it */
   .waxseal{position:absolute;inset:-6px;display:flex;align-items:center;justify-content:center;opacity:0;transform:rotate(var(--r,0deg)) scale(.4);filter:drop-shadow(0 3px 3px rgba(40,10,5,.45))}
   .waxseal>img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
@@ -518,6 +516,8 @@
   .slots.x-thud{animation:x-sthud .26s linear}
   @keyframes x-sthud{0%,100%{transform:none}20%{transform:translate(0,3px)}40%{transform:translate(-2px,-1px)}60%{transform:translate(2px,1px)}80%{transform:translate(-1px,0)}}
   .bookfoot{text-align:center;margin-top:18px;font-size:17px;color:var(--dim);font-style:italic}
+  .x-tolib{display:flex;justify-content:center;margin-top:18px}
+  .x-tolib button{min-height:44px}
   .claimed{margin-top:20px;text-align:center;font:700 17px "Cinzel",serif;color:var(--green);padding:12px;border:2px solid var(--green);border-radius:6px;background:rgba(31,74,50,.08)}
   /* Seal VII opener: painted gilt mirror, 520x859. Bottom to top: clear mirror, riddle in condensation, frost image (until the canvas holds it), frost canvas, sparkles, drops */
   .x-mir{position:relative;display:block;width:100%;margin:28px auto 4px;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -594,7 +594,6 @@
   .book.spell .cover{background:var(--leather),linear-gradient(135deg,#1f3d2c,#0b1d13)}
   /* 4 wax seals, recessed slots, brass stamp */
   .hole{border:0;color:rgba(110,80,40,.7);text-shadow:0 1px 0 rgba(255,250,235,.7);background:radial-gradient(circle at 50% 60%,rgba(200,170,110,.35),rgba(120,85,40,.35));box-shadow:inset 0 4px 8px rgba(60,35,10,.55),inset 0 -2px 3px rgba(255,250,235,.6),0 1px 0 rgba(255,250,235,.7)}
-  .slot.here .hole{box-shadow:inset 0 4px 8px rgba(60,35,10,.55),0 0 0 3px var(--gold),0 0 14px rgba(212,168,75,.7)}
   /* 5 buttons, tiles, keys, dials */
   button{border-color:#3a0810;box-shadow:inset 0 1px 0 rgba(255,210,200,.35),inset 0 -3px 0 rgba(0,0,0,.3),0 2px 0 #3a0810,0 6px 12px rgba(0,0,0,.35);text-shadow:0 -1px 0 rgba(0,0,0,.5);transition:transform .1s,box-shadow .1s}
   button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.4),0 0 0 #3a0810,0 2px 4px rgba(0,0,0,.3)}
@@ -786,7 +785,7 @@
   <div class="flour">✦ ❦ ✦</div><div class="sub">Seven enchanted seals guard the word that opens your gift.</div>
   
 </header>
-<a href="#" id="x-leave" role="button">← Leave seal</a>
+<a href="#" id="x-leave" role="button">← Back to library</a>
 <button id="sealsBtn"><span class="mini"></span><span id="sealsCount">Seals 0/7</span></button>
 <div id="modal"><div class="card sealbook" id="sealbook"></div></div>
 <main id="app"></main>
@@ -864,15 +863,15 @@ function openSeals(stampN){
   const all=nSolved()>=7;
   const waxSrc=document.getElementById('x-wax-src').getAttribute('src');
   bk.innerHTML=`<button class="ghost x" id="closeSeals" aria-label="Close">&#10005;</button><div class="stagelabel">Your Collection</div><h2>The Seven Seals</h2>
-  <p class="center" style="margin:4px 0 0">Tap any seal to visit its challenge. Solve them in whatever order you like.</p>
-  <div class="slots x-seals">${[1,2,3,4,5,6,7].map(i=>`<div class="slot${state.solved[i]&&i!==stampN?' stamped':''}${state.stage===i?' here':''}" data-n="${i}" role="button" tabindex="0" aria-label="${NAMES[i]}${state.solved[i]?', claimed':''}"><div class="hole">${ROMAN[i]}<div class="waxseal" style="--r:${(i*47)%17-8}deg"><img src="${waxSrc}" width="240" height="240" alt="" aria-hidden="true" draggable="false"><b>${ROMAN[i]}</b><i aria-hidden="true"></i></div></div><div class="slotname">${NAMES[i]}</div></div>`).join('')}</div>
-  <div class="bookfoot" id="bookfoot">${all?`<button id="toFinal">Open the Book of Incantations</button>`:`${7-nSolved()} seal${7-nSolved()===1?'':'s'} left. Collect all seven to unlock the final incantation.`}</div>`;
+  <p class="center" style="margin:4px 0 0">Open seals from the library, in whatever order you like.</p>
+  <div class="slots x-seals">${[1,2,3,4,5,6,7].map(i=>`<div class="slot${state.solved[i]&&i!==stampN?' stamped':''}" data-n="${i}" role="group" aria-label="${NAMES[i]}${state.solved[i]?', claimed':''}"><div class="hole">${ROMAN[i]}<div class="waxseal" style="--r:${(i*47)%17-8}deg"><img src="${waxSrc}" width="240" height="240" alt="" aria-hidden="true" draggable="false"><b>${ROMAN[i]}</b><i aria-hidden="true"></i></div></div><div class="slotname">${NAMES[i]}</div></div>`).join('')}</div>
+  <div class="bookfoot" id="bookfoot">${all?`All seven seals claimed. The fire in the library is lit for the final incantation.`:`${7-nSolved()} seal${7-nSolved()===1?'':'s'} left. Collect all seven to unlock the final incantation.`}</div>
+  <div class="x-tolib"><button type="button" id="x-tolib">&larr; Back to library</button></div>`;
   m.classList.add('show');
   const close=()=>m.classList.remove('show');
   document.getElementById('closeSeals').onclick=close;
   m.onclick=e=>{if(e.target===m)close();};
-  bk.querySelectorAll('.slot').forEach(sl=>{const f=()=>{close();go(+sl.dataset.n);};sl.onclick=f;sl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}};});
-  const tf=document.getElementById('toFinal');if(tf)tf.onclick=()=>{close();go(8);};
+  document.getElementById('x-tolib').onclick=()=>{close();go(0);};
   if(stampN){const sl=bk.querySelector(`.slot[data-n="${stampN}"]`);const st=document.createElement('div');st.className='stamp';st.setAttribute('aria-hidden','true');
     st.innerHTML=`<span class="stamp__shadow"></span><span class="stamp__body"><img src="${document.getElementById('x-stamptop-src').getAttribute('src')}" width="300" height="300" alt="" draggable="false"></span>`;
     const hole=sl.querySelector('.hole'),grid=bk.querySelector('.slots');hole.appendChild(st);
