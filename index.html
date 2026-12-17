@@ -736,8 +736,6 @@
   .x-hint.x-gone{opacity:0}
   .x-lede{max-width:680px;margin:22px auto 0;text-align:center;color:#d9c59b;font-size:18px;line-height:1.55}
   .x-lede i{display:block;font-size:19px;margin-bottom:6px}
-  .x-back{display:inline-block;margin:0 0 6px;padding:10px 0;min-height:44px;color:var(--goldlt);font:600 14px "Cinzel",serif;letter-spacing:1px;text-decoration:none;text-shadow:0 1px 2px #000}
-  .x-back:hover,.x-back:focus-visible{text-decoration:underline}
   #x-leave{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:25;display:none;align-items:center;min-height:44px;padding:0 18px;border-radius:30px;background:rgba(18,10,8,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--goldlt);font:600 14px "Cinzel",serif;letter-spacing:1px;text-decoration:none;text-shadow:0 0 8px rgba(243,214,138,.55),0 1px 2px #000;box-shadow:0 0 16px rgba(243,214,138,.22),0 4px 12px rgba(0,0,0,.45);cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateZ(0);transition:background .2s,box-shadow .2s}
   #x-leave:hover,#x-leave:focus-visible{background:rgba(18,10,8,.78);box-shadow:0 0 22px rgba(243,214,138,.4),0 4px 12px rgba(0,0,0,.45);outline:none}
   body.x-inseal #x-leave{display:flex}
@@ -1203,7 +1201,7 @@ code.forEach((l,li)=>{l.split('').forEach((s,si)=>{seq.push([1,s==='.'?U:U*3]);s
 seq.push([0,U*10]);let run=0;
 const play=()=>{clearTimers();const my=++run;let i=0;const house=document.getElementById('house');
 const step=()=>{if(my!==run||!house.isConnected)return;const [on,d]=seq[i%seq.length];house.classList.toggle('is-on',!!on);i++;timers.push(setTimeout(step,d));};step();};
-onOpen=play;wireAnswer(2);return true;};
+onOpen=play;};
 
 S[3]=()=>{app.innerHTML=card(3,'The Shuffled Charm',`<p>A mischievous spell scrambled this charm. Slide the tiles back into order, 1 through 8, with the empty space in the bottom right. Tap a tile beside the gap to move it.</p>
 <div class="grid3" id="g3"></div><p class="center" id="reveal" style="font-size:20px;color:var(--gold)"></p>`);
@@ -1380,8 +1378,7 @@ draw();};
 
 S[9]=()=>{app.innerHTML=`<div class="card final"><h2>Every seal is broken.</h2><p>The six-letter word from the final incantation is your code. Dial it into the cryptex and claim your gift.</p><p style="color:var(--dim);font-style:italic">Happy Christmas, Seeker.</p></div>`;};
 
-function render(){clearTimers();document.onkeydown=null;onOpen=null;progress();const n=state.stage;document.body.classList.toggle('x-inroom',n===0);const skip=S[n]();document.body.classList.toggle('x-inseal',n>=1&&n<=8&&!skip&&state.stage===n);
-if(n>=1&&!skip&&state.stage===n){app.insertAdjacentHTML('afterbegin','<a class="x-back" href="#" id="x-back">&larr; Back to the study</a>');document.getElementById('x-back').onclick=e=>{e.preventDefault();go(0);};}
+function render(){clearTimers();document.onkeydown=null;onOpen=null;progress();const n=state.stage;document.body.classList.toggle('x-inroom',n===0);const skip=S[n]();document.body.classList.toggle('x-inseal',n>=1&&n<=9&&!skip&&state.stage===n);
 if(n>=1&&n<=8&&!skip)wireAnswer(n);
 if(n>=1&&n<=8&&!(n===8&&skip))setupOpener(n);}
 /* Reset all: three in-page confirmations, then a full wipe back to a brand-new player */
