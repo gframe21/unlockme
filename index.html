@@ -1138,13 +1138,19 @@ const GLOWS=[[1,1.199,59.077,17.551,21.577],[2,14.205,9.077,15.53,43.601],[3,34.
 let panX=null,hinted=false;
 /* Look around: pan the study by turning the phone (gyro). Drag still works. */
 const LOOK={on:false,h0:null,s0:0,a:null,g:null,drag:false,raf:0,bound:false,cur:null};
-function lookRead(e){LOOK.a=(typeof e.alpha==='number')?e.alpha:null;LOOK.g=(typeof e.gamma==='number')?e.gamma:null;}
+function lookRead(e){LOOK.g=(typeof e.gamma==='number')?e.gamma:null;
+  if(typeof e.alpha!=='number'||typeof e.beta!=='number'||typeof e.gamma!=='number'){LOOK.a=null;return;}
+  /* World-frame heading of where the back camera points, so turning your body (yaw) pans, whatever the phone's tilt */
+  const r=Math.PI/180,cA=Math.cos(e.alpha*r),sA=Math.sin(e.alpha*r),cB=Math.cos(e.beta*r),sB=Math.sin(e.beta*r),cG=Math.cos(e.gamma*r),sG=Math.sin(e.gamma*r);
+  let x=-(cG*sA*sB+cA*sG),y=-(sA*sG-cA*cG*sB);
+  if(Math.hypot(x,y)<.35){x=-cB*sA;y=cA*cB;}
+  LOOK.a=Math.atan2(x,y)/r;}
 function lookBase(pan){LOOK.h0=LOOK.a!==null?LOOK.a:LOOK.g;LOOK.s0=pan.scrollLeft;LOOK.cur=pan.scrollLeft;}
 function lookLoop(){LOOK.raf=requestAnimationFrame(lookLoop);const pan=document.getElementById('x-pan');
   if(!LOOK.on||!pan||state.stage!==0||LOOK.drag)return;const range=pan.scrollWidth-pan.clientWidth;if(range<=4)return;
   const useA=LOOK.a!==null,v=useA?LOOK.a:LOOK.g;if(v===null)return;if(LOOK.h0===null){lookBase(pan);return;}
   let d=useA?(((v-LOOK.h0)%360)+540)%360-180:(v-LOOK.h0);const k=range/(useA?70:50);
-  let t=useA?LOOK.s0-d*k:LOOK.s0+d*k;
+  let t=LOOK.s0+d*k;
   if(t<0){LOOK.s0-=t;t=0;}else if(t>range){LOOK.s0-=(t-range);t=range;}
   const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(LOOK.cur===null)LOOK.cur=pan.scrollLeft;LOOK.cur=rm?t:LOOK.cur+(t-LOOK.cur)*.15;
