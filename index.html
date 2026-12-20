@@ -734,6 +734,20 @@
   .x-hint{position:absolute;left:50%;bottom:16px;z-index:5;transform:translateX(-50%);display:none;padding:7px 16px;border-radius:30px;background:rgba(18,10,8,.72);border:1px solid rgba(212,168,75,.5);
     color:var(--goldlt);font:600 13px "Cinzel",serif;letter-spacing:1px;white-space:nowrap;pointer-events:none;transition:opacity .6s ease}
   .x-hint.x-gone{opacity:0}
+  /* Living room: real-feeling fire and candles */
+  .x-live{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .x-cdl{position:absolute;width:.5%;height:2.8%;transform:translate(-50%,-55%)}
+  .x-cdl .x-halo{position:absolute;left:-265%;top:-83%;width:630%;height:266%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.5),rgba(255,160,60,.16) 45%,rgba(255,140,40,0) 70%);mix-blend-mode:screen;animation:x-halo 2.3s ease-in-out infinite;animation-delay:var(--d)}
+  .x-cdl .x-fl{position:absolute;inset:0;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 72%,#fff 0,#fff6d0 25%,#ffc75a 55%,rgba(255,120,20,0) 78%);transform-origin:50% 90%;mix-blend-mode:screen;animation:x-fl 1.7s ease-in-out infinite;animation-delay:var(--d)}
+  @keyframes x-halo{0%,100%{opacity:.85;transform:scale(1)}13%{opacity:.7;transform:scale(.94)}27%{opacity:1;transform:scale(1.05)}41%{opacity:.78}58%{opacity:.95;transform:scale(1.02)}72%{opacity:.68;transform:scale(.93)}86%{opacity:.9}}
+  @keyframes x-fl{0%,100%{transform:scale(1,1) skewX(0)}10%{transform:scale(.92,1.08) skewX(3deg)}22%{transform:scale(1.04,.9) skewX(-2deg)}35%{transform:scale(.95,1.12) skewX(4deg)}48%{transform:scale(1.02,.95) skewX(-3deg)}63%{transform:scale(.9,1.06) skewX(2deg)}77%{transform:scale(1.05,.92) skewX(-4deg)}90%{transform:scale(.97,1.04) skewX(1deg)}}
+  .x-fire{position:absolute;left:46.6%;top:45%;width:6.6%;height:12.2%}
+  .x-fire .x-fglow{position:absolute;left:-90%;top:-60%;width:280%;height:260%;border-radius:50%;background:radial-gradient(ellipse at 50% 55%,rgba(255,170,70,.42),rgba(255,120,30,.16) 40%,rgba(255,90,20,0) 68%);mix-blend-mode:screen;animation:x-fglow 3.1s ease-in-out infinite}
+  .x-fire i{position:absolute;bottom:14%;width:26%;height:70%;border-radius:50% 50% 40% 40%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 85%,rgba(255,250,215,.9),rgba(255,200,80,.75) 30%,rgba(255,120,20,.45) 58%,rgba(255,80,0,0) 75%);transform-origin:50% 100%;mix-blend-mode:screen;filter:blur(1.5px);animation:x-tongue var(--t) ease-in-out infinite;animation-delay:var(--d)}
+  .x-fire b{position:absolute;bottom:30%;width:1.6%;height:2.6%;min-width:2px;min-height:2px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 4px 1px rgba(255,170,60,.9);opacity:0;animation:x-ember var(--t) linear infinite;animation-delay:var(--d)}
+  @keyframes x-fglow{0%,100%{opacity:.8;transform:scale(1)}18%{opacity:1;transform:scale(1.04)}33%{opacity:.7}52%{opacity:.95;transform:scale(1.02)}70%{opacity:.75;transform:scale(.97)}85%{opacity:1}}
+  @keyframes x-tongue{0%,100%{transform:scale(1,1) skewX(0);opacity:.85}15%{transform:scale(.9,1.18) skewX(6deg);opacity:1}30%{transform:scale(1.08,.85) skewX(-4deg);opacity:.75}48%{transform:scale(.85,1.25) skewX(-7deg);opacity:.95}66%{transform:scale(1.05,.9) skewX(5deg);opacity:.8}82%{transform:scale(.95,1.12) skewX(-2deg);opacity:1}}
+  @keyframes x-ember{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--x),-520%)}}
   .x-look{position:absolute;right:12px;bottom:62px;z-index:6;display:none;min-height:44px;padding:9px 16px;border-radius:30px;background:rgba(18,10,8,.78);border:1px solid rgba(212,168,75,.6);color:var(--goldlt);font:600 13px "Cinzel",serif;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
   .x-look.x-on{display:block}
   .x-look:focus-visible{outline:2px dashed rgba(243,214,138,.85);outline-offset:3px}
@@ -866,7 +880,7 @@ function openSeals(stampN){
   bk.innerHTML=`<button class="ghost x" id="closeSeals" aria-label="Close">&#10005;</button><div class="stagelabel">Your Collection</div><h2>The Seven Seals</h2>
   <p class="center" style="margin:4px 0 0">Open seals from the library, in whatever order you like.</p>
   <div class="slots x-seals">${[1,2,3,4,5,6,7].map(i=>`<div class="slot${state.solved[i]&&i!==stampN?' stamped':''}" data-n="${i}" role="group" aria-label="${NAMES[i]}${state.solved[i]?', claimed':''}"><div class="hole">${ROMAN[i]}<div class="waxseal" style="--r:${(i*47)%17-8}deg"><img src="${waxSrc}" width="240" height="240" alt="" aria-hidden="true" draggable="false"><b>${ROMAN[i]}</b><i aria-hidden="true"></i></div></div><div class="slotname">${NAMES[i]}</div></div>`).join('')}</div>
-  <div class="bookfoot" id="bookfoot">${all?`All seven seals claimed. The fire in the library is lit for the final incantation.`:`${7-nSolved()} seal${7-nSolved()===1?'':'s'} left. Collect all seven to unlock the final incantation.`}</div>
+  <div class="bookfoot" id="bookfoot">${all?`All seven seals claimed. The final incantation awaits at the fireplace.`:`${7-nSolved()} seal${7-nSolved()===1?'':'s'} left. Collect all seven to unlock the final incantation.`}</div>
   <div class="x-tolib"><button type="button" id="x-tolib">&larr; Back to library</button></div>`;
   m.classList.add('show');
   const close=()=>m.classList.remove('show');
@@ -1136,6 +1150,12 @@ const SPOTS=[[1,3,62,17,78,'x-tl'],[2,16,12,28,50,'x-below'],[3,36,49,45,60,''],
 /* Contour glows: n, left, top, width, height in % of the painting box */
 const GLOWS=[[1,1.199,59.077,17.551,21.577],[2,14.205,9.077,15.53,43.601],[3,34.217,46.131,12.5,16.518],[4,52.21,52.083,11.49,12.649],[5,52.21,76.19,10.543,22.47],[6,73.232,11.161,18.497,76.488],[7,88.194,11.161,12.058,47.619],[8,43.182,37.202,13.573,23.512]];
 let panX=null,hinted=false;
+/* Candle flame tips and the hearth, in % of the painting */
+const CANDLES=[[3.16,47.6],[28.9,40.9],[34.2,39.7],[35.0,39.0],[35.8,40.5],[43.2,27.5],[44.1,26.0],[45.0,27.5],[55.7,27.5],[56.6,26.0],[57.5,27.5],[60.0,41.2],[61.6,39.6],[63.2,41.2],[66.1,39.7]];
+function LIVE(){const c=CANDLES.map(([x,y],i)=>`<span class="x-cdl" style="left:${x}%;top:${y}%;--d:-${((i*.37)%2.3).toFixed(2)}s"><i class="x-halo"></i><i class="x-fl" style="animation-duration:${(1.3+(i*.29)%0.9).toFixed(2)}s"></i></span>`).join('');
+  const tongues=[[8,2.1,0],[24,1.6,-.4],[38,1.9,-.9],[52,1.5,-.2],[66,2.2,-1.1],[78,1.7,-.6]].map(([l,t,d])=>`<i style="left:${l}%;--t:${t}s;--d:${d}s"></i>`).join('');
+  const embers=[[30,2.6,0,'-30%'],[55,3.1,-1.2,'40%'],[45,2.8,-2,'10%'],[65,3.4,-.6,'-20%']].map(([l,t,d,x])=>`<b style="left:${l}%;--t:${t}s;--d:${d}s;--x:${x}"></b>`).join('');
+  return `<div class="x-live" aria-hidden="true">${c}<div class="x-fire"><span class="x-fglow"></span>${tongues}${embers}</div></div>`;}
 /* Look around: pan the study by turning the phone (gyro). Drag still works. */
 const LOOK={on:false,h0:null,s0:0,a:null,g:null,drag:false,raf:0,bound:false,cur:null};
 function lookRead(e){LOOK.g=(typeof e.gamma==='number')?e.gamma:null;
@@ -1171,23 +1191,24 @@ function lookHook(pan){const btn=document.getElementById('x-look');if(!btn||!pan
 S[0]=()=>{const all=nSolved()>=7;
 const spk=n=>`<span class="x-spk" aria-hidden="true">${[0,1,2].map(k=>`<i style="--x:${18+(n*37+k*29)%64}%;--y:${14+(n*23+k*41)%66}%;--d:${((n*.7+k*1.3)%4).toFixed(1)}s;--t:${(3.4+k*.9).toFixed(1)}s;--dx:${(k-1)*9}px"></i>`).join('')}</span>`;
 const hot=([n,l,t,r,b,tp])=>{const pos=`left:${l}%;top:${t}%;width:${(r-l).toFixed(1)}%;height:${b-t}%`;
-  if(n===8){return `<button type="button" class="x-hot ${all?'x-lit':'x-cold'}" data-n="8" style="${pos}" aria-label="The Final Incantation${all?'':', locked'}">${all?spk(8):''}<span class="x-tag ${tp}">${all?'The Final Incantation':'The fire is cold. Collect all seven seals.'}</span></button>`;}
+  if(n===8){return `<button type="button" class="x-hot" data-n="8" style="${pos}" aria-label="The Final Incantation${all?'':', locked'}">${all?spk(8):''}<span class="x-tag ${tp}">${all?'The Final Incantation':'Claim all seven seals first.'}</span></button>`;}
   const done=!!state.solved[n];
   return `<button type="button" class="x-hot${done?' x-solved':''}" data-n="${n}" style="${pos}" aria-label="${ROMAN[n]} · ${NAMES[n]}${done?', claimed':''}">${done?'':spk(n)}${done?'<span class="x-badge" aria-hidden="true">&#10003;</span>':''}<span class="x-tag ${tp}">${ROMAN[n]} · ${NAMES[n]}${done?'<em>Claimed</em>':''}</span></button>`;};
-const glo=([n,l,t,w,h])=>{const st=n===8?(all?'x-gl-lit':'x-gl-cold'):(state.solved[n]?'x-gl-solved':'x-gl-open');
+const glo=([n,l,t,w,h])=>{const st=n===8?(all?'x-gl-open':'x-gl-solved'):(state.solved[n]?'x-gl-solved':'x-gl-open');
   return `<img class="x-gl ${st}" data-n="${n}" src="${document.getElementById('x-gl-'+n).getAttribute('src')}" alt="" aria-hidden="true" draggable="false" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;animation-delay:${n===8?0:((n-1)*.6).toFixed(1)}s">`;};
 app.innerHTML=`<div class="x-hub">
   <div class="x-title"><h1>UNLOCK&nbsp;ME</h1><div class="flour">&#10022; &#10086; &#10022;</div></div>
   <div class="x-pan" id="x-pan"><div class="x-room">
     <img src="${document.getElementById('x-study-src').getAttribute('src')}" width="1584" height="672" alt="A Victorian castle library and study by firelight, with a scroll, a snowy painting, a charm box, a sealed letter, a wrapped present, a tall cabinet, an oval mirror and a fireplace" draggable="false">
     <div class="x-flicker" aria-hidden="true"></div>
+    ${LIVE()}
     ${GLOWS.map(glo).join('')}
     ${SPOTS.map(hot).join('')}
   </div></div>
   <div class="x-hint" id="x-hint" aria-hidden="true">&larr; drag to explore &rarr;</div>
   <button type="button" class="x-look" id="x-look">&#10022; Look around</button>
 </div>
-<p class="x-lede"><i>Seven enchanted seals guard the word that opens your gift.</i>The cryptex in your hands answers only to a six-letter word. Tap a glowing object in the study to open its seal, in any order. Collect all seven and the fire will light for the final incantation. Summon your cleverest friends; quill and parchment are advised.</p>`;
+<p class="x-lede"><i>Seven enchanted seals guard the word that opens your gift.</i>The cryptex in your hands answers only to a six-letter word. Tap a glowing object in the study to open its seal, in any order. Collect all seven and the final incantation opens at the fireplace. Summon your cleverest friends; quill and parchment are advised.</p>`;
 const pan=document.getElementById('x-pan'),hint=document.getElementById('x-hint');
 if(pan.scrollWidth>pan.clientWidth+4){pan.style.scrollBehavior='auto';pan.scrollLeft=panX!==null?panX:(pan.scrollWidth-pan.clientWidth)/2;
   if(!hinted)hint.classList.add('x-on');
