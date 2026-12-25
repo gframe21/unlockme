@@ -758,12 +758,12 @@
   .x-cplaque:before,.x-cplaque:after{content:"\2766";position:absolute;color:var(--edge);font-size:22px;top:8px}
   .x-cplaque:before{left:12px}.x-cplaque:after{right:12px;transform:scaleX(-1)}
   .x-cplaque .stagelabel{font-size:12px;letter-spacing:4px}
-  .x-cplaque .x-ctitle{font:700 40px/1.05 "Cinzel Decorative",Georgia,serif;color:var(--red);margin:8px 0 6px;letter-spacing:2px;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+  .x-cplaque .x-ctitle{font:700 40px/1.05 "Cinzel Decorative",Georgia,serif;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"clig" 0;color:var(--red);margin:8px 0 6px;letter-spacing:2px;text-shadow:0 1px 0 rgba(255,240,200,.6)}
   .x-cplaque .x-cflour{color:var(--edge);font-size:18px;letter-spacing:10px;margin:2px 0 8px}
   .x-cplaque p{margin:0;font-size:19px;line-height:1.45;font-style:italic;color:var(--ink)}
-  .x-carrow{position:absolute;right:34px;bottom:110px;width:120px;height:100px;overflow:visible;filter:drop-shadow(0 0 8px rgba(243,214,138,.75)) drop-shadow(0 2px 2px #000);animation:x-cbob 1.2s ease-in-out infinite}
+  .x-carrow{position:absolute;right:78px;bottom:116px;width:100px;height:90px;overflow:visible;filter:drop-shadow(0 0 8px rgba(243,214,138,.75)) drop-shadow(0 2px 2px #000);animation:x-cbob 1.2s ease-in-out infinite}
   @keyframes x-cin{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.96)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
-  @keyframes x-cbob{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,8px)}}
+  @keyframes x-cbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .x-look.x-on:not(.x-cued){z-index:7;font-size:17px;padding:13px 24px;border:2px solid var(--gold);background-color:var(--red);background-image:radial-gradient(circle at 35% 30%,#a8323f,var(--red) 60%,#4a0b12);color:#fff3d6;animation:x-cpulse 1.6s ease-in-out infinite}
   @keyframes x-cpulse{0%,100%{box-shadow:0 0 0 0 rgba(243,214,138,.75),0 4px 14px rgba(0,0,0,.6)}60%{box-shadow:0 0 0 14px rgba(243,214,138,0),0 4px 14px rgba(0,0,0,.6)}}
   @media (prefers-reduced-motion: reduce){.x-carrow,.x-cplaque,.x-look.x-on{animation:none!important}}
@@ -1225,7 +1225,7 @@ app.innerHTML=`<div class="x-hub">
   </div></div>
   <div class="x-hint" id="x-hint" aria-hidden="true">&larr; drag to explore &rarr;</div>
   <button type="button" class="x-look" id="x-look">&#10022; Look around</button>
-  <div class="x-lookcue${LOOK.on?' x-gone':''}" id="x-lookcue" aria-hidden="true"><div class="x-cscrim"></div><div class="x-cplaque"><div class="stagelabel">Before you begin</div><div class="x-ctitle">Look Around</div><div class="x-cflour">&#10022; &#10086; &#10022;</div><p>Tap the button, then hold up your phone and turn. The study turns with you.</p></div><svg class="x-carrow" viewBox="0 0 120 100" aria-hidden="true"><path d="M14 6 C 20 52, 52 78, 92 82" fill="none" stroke="#f3d68a" stroke-width="7" stroke-linecap="round"/><path d="M76 64 L 100 83 L 74 98" fill="none" stroke="#f3d68a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="x-lookcue${LOOK.on?' x-gone':''}" id="x-lookcue" aria-hidden="true"><div class="x-cscrim"></div><div class="x-cplaque"><div class="stagelabel">Before you begin</div><div class="x-ctitle">Look Around</div><div class="x-cflour">&#10022; &#10086; &#10022;</div><p>Tap the button, then hold up your phone and turn. The study turns with you.</p></div><svg class="x-carrow" viewBox="0 0 100 90" aria-hidden="true"><path d="M88 4 C 92 40, 56 44, 50 82" fill="none" stroke="#f3d68a" stroke-width="7" stroke-linecap="round"/><path d="M34 66 L 50 86 L 66 66" fill="none" stroke="#f3d68a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </div>
 <p class="x-lede"><i>Seven enchanted seals guard the word that opens your gift.</i>The cryptex in your hands answers only to a six-letter word. Tap a glowing object in the study to open its seal, in any order. Collect all seven and the final incantation opens at the fireplace. Summon your cleverest friends; quill and parchment are advised.</p>`;
 const pan=document.getElementById('x-pan'),hint=document.getElementById('x-hint');
