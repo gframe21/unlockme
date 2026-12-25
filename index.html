@@ -747,6 +747,12 @@
   @keyframes x-fglow{0%,100%{opacity:.8;transform:scale(1)}18%{opacity:1;transform:scale(1.04)}33%{opacity:.7}52%{opacity:.95;transform:scale(1.02)}70%{opacity:.75;transform:scale(.97)}85%{opacity:1}}
   .x-look{position:absolute;right:12px;bottom:62px;z-index:6;display:none;min-height:44px;padding:9px 16px;border-radius:30px;background:rgba(18,10,8,.78);border:1px solid rgba(212,168,75,.6);color:var(--goldlt);font:600 13px "Cinzel",serif;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
   .x-look.x-on{display:block}
+  .x-lookcue{position:absolute;right:16px;bottom:114px;z-index:6;display:none;pointer-events:none;text-align:right;color:var(--goldlt);font:italic 16px "IM Fell English",Georgia,serif;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.9);white-space:nowrap}
+  .x-lookcue b{display:block;font:700 26px/1 Georgia,serif;margin:2px 26px 0 0;animation:x-cuebob 1.1s ease-in-out infinite}
+  .x-look.x-on+.x-lookcue{display:block}
+  .x-lookcue.x-gone{display:none!important}
+  @keyframes x-cuebob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  @media (prefers-reduced-motion: reduce){.x-lookcue b{animation:none}}
   .x-look:focus-visible{outline:2px dashed rgba(243,214,138,.85);outline-offset:3px}
   .x-lede{max-width:680px;margin:22px auto 0;text-align:center;color:#d9c59b;font-size:18px;line-height:1.55}
   .x-lede i{display:block;font-size:19px;margin-bottom:6px}
@@ -1182,6 +1188,7 @@ function lookHook(pan){const btn=document.getElementById('x-look');if(!btn||!pan
   pan.addEventListener('touchstart',down,{passive:true});pan.addEventListener('touchend',up,{passive:true});pan.addEventListener('touchcancel',up,{passive:true});
   pan.addEventListener('pointerdown',down);pan.addEventListener('pointerup',up);
   btn.onclick=()=>{if(LOOK.on){LOOK.h0=null;LOOK.cur=null;return;}
+    const cue=document.getElementById('x-lookcue');if(cue)cue.classList.add('x-gone');
     const D=window.DeviceOrientationEvent;
     if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')lookStart(pan,btn);else{btn.innerHTML='Motion off &middot; drag';}}).catch(()=>{btn.innerHTML='Motion off &middot; drag';});}
     else lookStart(pan,btn);};}
@@ -1204,6 +1211,7 @@ app.innerHTML=`<div class="x-hub">
   </div></div>
   <div class="x-hint" id="x-hint" aria-hidden="true">&larr; drag to explore &rarr;</div>
   <button type="button" class="x-look" id="x-look">&#10022; Look around</button>
+  <div class="x-lookcue${LOOK.on?' x-gone':''}" id="x-lookcue" aria-hidden="true">Turn your phone to look around<b>&#8600;</b></div>
 </div>
 <p class="x-lede"><i>Seven enchanted seals guard the word that opens your gift.</i>The cryptex in your hands answers only to a six-letter word. Tap a glowing object in the study to open its seal, in any order. Collect all seven and the final incantation opens at the fireplace. Summon your cleverest friends; quill and parchment are advised.</p>`;
 const pan=document.getElementById('x-pan'),hint=document.getElementById('x-hint');
