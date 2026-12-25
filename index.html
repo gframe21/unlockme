@@ -747,12 +747,26 @@
   @keyframes x-fglow{0%,100%{opacity:.8;transform:scale(1)}18%{opacity:1;transform:scale(1.04)}33%{opacity:.7}52%{opacity:.95;transform:scale(1.02)}70%{opacity:.75;transform:scale(.97)}85%{opacity:1}}
   .x-look{position:absolute;right:12px;bottom:62px;z-index:6;display:none;min-height:44px;padding:9px 16px;border-radius:30px;background:rgba(18,10,8,.78);border:1px solid rgba(212,168,75,.6);color:var(--goldlt);font:600 13px "Cinzel",serif;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
   .x-look.x-on{display:block}
-  .x-lookcue{position:absolute;right:16px;bottom:114px;z-index:6;display:none;pointer-events:none;text-align:right;color:var(--goldlt);font:italic 16px "IM Fell English",Georgia,serif;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.9);white-space:nowrap}
-  .x-lookcue b{display:block;font:700 26px/1 Georgia,serif;margin:2px 26px 0 0;animation:x-cuebob 1.1s ease-in-out infinite}
+  /* Look-around cue: parchment plaque + gold arrow over a dimmed study until the button is tapped */
+  .x-lookcue{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
   .x-look.x-on+.x-lookcue{display:block}
   .x-lookcue.x-gone{display:none!important}
-  @keyframes x-cuebob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-  @media (prefers-reduced-motion: reduce){.x-lookcue b{animation:none}}
+  .x-cscrim{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 60%,rgba(12,6,4,.45),rgba(8,4,2,.82))}
+  .x-cplaque{position:absolute;left:50%;bottom:205px;transform:translateX(-50%);width:calc(100% - 36px);max-width:360px;text-align:center;
+    background-color:var(--panel2);background-image:linear-gradient(180deg,var(--panel),var(--panel2));border:3px double var(--edge);border-radius:6px;padding:26px 22px 22px;
+    box-shadow:0 0 0 6px #1d1210,0 0 0 7px var(--gold),0 18px 40px rgba(0,0,0,.7),inset 0 0 60px rgba(120,80,30,.35);animation:x-cin .7s cubic-bezier(.2,.8,.2,1) both}
+  .x-cplaque:before,.x-cplaque:after{content:"\2766";position:absolute;color:var(--edge);font-size:22px;top:8px}
+  .x-cplaque:before{left:12px}.x-cplaque:after{right:12px;transform:scaleX(-1)}
+  .x-cplaque .stagelabel{font-size:12px;letter-spacing:4px}
+  .x-cplaque .x-ctitle{font:700 40px/1.05 "Cinzel Decorative",Georgia,serif;color:var(--red);margin:8px 0 6px;letter-spacing:2px;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+  .x-cplaque .x-cflour{color:var(--edge);font-size:18px;letter-spacing:10px;margin:2px 0 8px}
+  .x-cplaque p{margin:0;font-size:19px;line-height:1.45;font-style:italic;color:var(--ink)}
+  .x-carrow{position:absolute;right:34px;bottom:110px;width:120px;height:100px;overflow:visible;filter:drop-shadow(0 0 8px rgba(243,214,138,.75)) drop-shadow(0 2px 2px #000);animation:x-cbob 1.2s ease-in-out infinite}
+  @keyframes x-cin{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.96)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+  @keyframes x-cbob{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,8px)}}
+  .x-look.x-on:not(.x-cued){z-index:7;font-size:17px;padding:13px 24px;border:2px solid var(--gold);background-color:var(--red);background-image:radial-gradient(circle at 35% 30%,#a8323f,var(--red) 60%,#4a0b12);color:#fff3d6;animation:x-cpulse 1.6s ease-in-out infinite}
+  @keyframes x-cpulse{0%,100%{box-shadow:0 0 0 0 rgba(243,214,138,.75),0 4px 14px rgba(0,0,0,.6)}60%{box-shadow:0 0 0 14px rgba(243,214,138,0),0 4px 14px rgba(0,0,0,.6)}}
+  @media (prefers-reduced-motion: reduce){.x-carrow,.x-cplaque,.x-look.x-on{animation:none!important}}
   .x-look:focus-visible{outline:2px dashed rgba(243,214,138,.85);outline-offset:3px}
   .x-lede{max-width:680px;margin:22px auto 0;text-align:center;color:#d9c59b;font-size:18px;line-height:1.55}
   .x-lede i{display:block;font-size:19px;margin-bottom:6px}
@@ -1183,12 +1197,12 @@ function lookStart(pan,btn){if(!LOOK.bound){window.addEventListener('deviceorien
   setTimeout(()=>{if(LOOK.a===null&&LOOK.g===null){LOOK.on=false;btn.innerHTML='Motion unavailable &middot; drag';setTimeout(()=>btn.classList.remove('x-on'),2200);}},1500);}
 function lookHook(pan){const btn=document.getElementById('x-look');if(!btn||!pan)return;
   if(!('DeviceOrientationEvent' in window)||pan.scrollWidth<=pan.clientWidth+4)return;
-  btn.classList.add('x-on');if(LOOK.on){btn.innerHTML='&#10022; Recenter';LOOK.h0=null;LOOK.cur=null;}
+  btn.classList.add('x-on');if(LOOK.on){btn.classList.add('x-cued');btn.innerHTML='&#10022; Recenter';LOOK.h0=null;LOOK.cur=null;}
   const down=()=>{LOOK.drag=true;},up=()=>{LOOK.drag=false;if(LOOK.on){LOOK.h0=null;LOOK.cur=null;}};
   pan.addEventListener('touchstart',down,{passive:true});pan.addEventListener('touchend',up,{passive:true});pan.addEventListener('touchcancel',up,{passive:true});
   pan.addEventListener('pointerdown',down);pan.addEventListener('pointerup',up);
   btn.onclick=()=>{if(LOOK.on){LOOK.h0=null;LOOK.cur=null;return;}
-    const cue=document.getElementById('x-lookcue');if(cue)cue.classList.add('x-gone');
+    const cue=document.getElementById('x-lookcue');if(cue)cue.classList.add('x-gone');btn.classList.add('x-cued');
     const D=window.DeviceOrientationEvent;
     if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')lookStart(pan,btn);else{btn.innerHTML='Motion off &middot; drag';}}).catch(()=>{btn.innerHTML='Motion off &middot; drag';});}
     else lookStart(pan,btn);};}
@@ -1211,7 +1225,7 @@ app.innerHTML=`<div class="x-hub">
   </div></div>
   <div class="x-hint" id="x-hint" aria-hidden="true">&larr; drag to explore &rarr;</div>
   <button type="button" class="x-look" id="x-look">&#10022; Look around</button>
-  <div class="x-lookcue${LOOK.on?' x-gone':''}" id="x-lookcue" aria-hidden="true">Turn your phone to look around<b>&#8600;</b></div>
+  <div class="x-lookcue${LOOK.on?' x-gone':''}" id="x-lookcue" aria-hidden="true"><div class="x-cscrim"></div><div class="x-cplaque"><div class="stagelabel">Before you begin</div><div class="x-ctitle">Look Around</div><div class="x-cflour">&#10022; &#10086; &#10022;</div><p>Tap the button, then hold up your phone and turn. The study turns with you.</p></div><svg class="x-carrow" viewBox="0 0 120 100" aria-hidden="true"><path d="M14 6 C 20 52, 52 78, 92 82" fill="none" stroke="#f3d68a" stroke-width="7" stroke-linecap="round"/><path d="M76 64 L 100 83 L 74 98" fill="none" stroke="#f3d68a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </div>
 <p class="x-lede"><i>Seven enchanted seals guard the word that opens your gift.</i>The cryptex in your hands answers only to a six-letter word. Tap a glowing object in the study to open its seal, in any order. Collect all seven and the final incantation opens at the fireplace. Summon your cleverest friends; quill and parchment are advised.</p>`;
 const pan=document.getElementById('x-pan'),hint=document.getElementById('x-hint');
